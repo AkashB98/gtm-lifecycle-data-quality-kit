@@ -1,0 +1,182 @@
+{
+  "accounts": 200,
+  "clean_metrics": {
+    "accounts": 200,
+    "conversion_rate": 0.185,
+    "converted": 37,
+    "mean_cycle_days": 21.810811
+  },
+  "evals": [
+    {
+      "detail": "clean stream 644 events identical across generations",
+      "id": "E1",
+      "name": "determinism",
+      "passed": true
+    },
+    {
+      "detail": {
+        "orphan-touch": {
+          "found": 21,
+          "planted": 21
+        },
+        "stage-regression": {
+          "found": 8,
+          "planted": 8
+        },
+        "stage-skip": {
+          "found": 10,
+          "planted": 10
+        },
+        "timestamp-disorder": {
+          "found": 8,
+          "planted": 8
+        }
+      },
+      "id": "E2",
+      "name": "exact planted recovery per class",
+      "passed": true
+    },
+    {
+      "detail": {
+        "orphan-touch": {
+          "restored": true
+        },
+        "stage-regression": {
+          "restored": true
+        },
+        "stage-skip": {
+          "restored": true
+        },
+        "timestamp-disorder": {
+          "restored": true
+        }
+      },
+      "id": "E3",
+      "name": "cleaning restores clean metrics per class",
+      "passed": true
+    },
+    {
+      "detail": {
+        "orphan-touch": {
+          "as_designed": true,
+          "conversion_distortion_pp": -3.8774,
+          "mean_cycle_distortion_days": 1.1892
+        },
+        "stage-regression": {
+          "as_designed": true,
+          "conversion_distortion_pp": -4.0,
+          "mean_cycle_distortion_days": -1.9143
+        },
+        "stage-skip": {
+          "as_designed": true,
+          "conversion_distortion_pp": 5.0,
+          "mean_cycle_distortion_days": -3.0874
+        },
+        "timestamp-disorder": {
+          "as_designed": true,
+          "conversion_distortion_pp": -4.0,
+          "mean_cycle_distortion_days": 1.534
+        }
+      },
+      "id": "E4",
+      "name": "distortion direction per class",
+      "passed": true
+    },
+    {
+      "detail": {
+        "found_by_class": {
+          "orphan-touch": 21,
+          "stage-regression": 8,
+          "stage-skip": 10,
+          "timestamp-disorder": 8
+        },
+        "planted_by_class": {
+          "orphan-touch": 21,
+          "stage-regression": 8,
+          "stage-skip": 10,
+          "timestamp-disorder": 8
+        }
+      },
+      "id": "E5",
+      "name": "combined stream exact recovery + restoration",
+      "passed": true
+    },
+    {
+      "detail": {
+        "defect_classes": [
+          "stage-regression",
+          "stage-skip",
+          "orphan-touch",
+          "timestamp-disorder"
+        ]
+      },
+      "id": "E6",
+      "name": "scope: exactly four defect classes",
+      "passed": true
+    },
+    {
+      "detail": {
+        "metrics": {
+          "accounts": 3,
+          "conversion_rate": 0.333333,
+          "converted": 1,
+          "mean_cycle_days": 20.0
+        }
+      },
+      "id": "E7",
+      "name": "hand-checked metrics fixture",
+      "passed": true
+    }
+  ],
+  "impact_table": [
+    {
+      "conversion_cleaned": 0.185,
+      "conversion_distortion_pp": -4.0,
+      "conversion_with_defects": 0.145,
+      "defect_class": "stage-regression",
+      "mean_cycle_cleaned": 21.810811,
+      "mean_cycle_distortion_days": -1.9143,
+      "mean_cycle_with_defects": 19.896552
+    },
+    {
+      "conversion_cleaned": 0.185,
+      "conversion_distortion_pp": 5.0,
+      "conversion_with_defects": 0.235,
+      "defect_class": "stage-skip",
+      "mean_cycle_cleaned": 21.810811,
+      "mean_cycle_distortion_days": -3.0874,
+      "mean_cycle_with_defects": 18.723404
+    },
+    {
+      "conversion_cleaned": 0.185,
+      "conversion_distortion_pp": -3.8774,
+      "conversion_with_defects": 0.146226,
+      "defect_class": "orphan-touch",
+      "mean_cycle_cleaned": 21.810811,
+      "mean_cycle_distortion_days": 1.1892,
+      "mean_cycle_with_defects": 23.0
+    },
+    {
+      "conversion_cleaned": 0.185,
+      "conversion_distortion_pp": -4.0,
+      "conversion_with_defects": 0.145,
+      "defect_class": "timestamp-disorder",
+      "mean_cycle_cleaned": 21.810811,
+      "mean_cycle_distortion_days": 1.534,
+      "mean_cycle_with_defects": 23.344828
+    },
+    {
+      "conversion_cleaned": 0.185,
+      "conversion_distortion_pp": -6.7075,
+      "conversion_with_defects": 0.117925,
+      "defect_class": "all-four-combined",
+      "mean_cycle_cleaned": 21.810811,
+      "mean_cycle_distortion_days": -3.2108,
+      "mean_cycle_with_defects": 18.6
+    }
+  ],
+  "kit": "gtm-lifecycle-data-quality-kit",
+  "passed": 7,
+  "seed": 42,
+  "total": 7
+}
